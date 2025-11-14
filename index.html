@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Curiosity — TechGensis</title>
+
+<!-- Fonts & icons -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+  /* ===== theme ===== */
+  :root{
+    --topbar-height:64px;            /* used to offset content below fixed nav */
+    --bg-deep-1:#040511;
+    --bg-deep-2:#071226;
+    --muted:#e9d9cf;
+    --cream:#f6e9c7;
+
+    --red-600:#d93f36;
+    --red-400:#ff7853;
+    --blue-700:#144b85;
+    --blue-400:#2f8bd6;
+
+    --panel-radius:20px;
+    --card-radius:12px;
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  /* reset & base */
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;color:var(--muted);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  body{
+    background: linear-gradient(180deg,var(--bg-deep-1) 0%, var(--bg-deep-2) 100%);
+  }
+
+  /* inner container (centered content) */
+  .inner { max-width:1200px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- NAVBAR: fixed (sticky) ---------- */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:140;
+    height:var(--topbar-height);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 24px;
+    background:linear-gradient(180deg, rgba(0,0,0,0.80), rgba(0,0,0,0.50));
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+  }
+  /* helper to prevent content being hidden under fixed nav */
+  .site-offset{height:var(--topbar-height); width:100%}
+  .logo{font-family:Cinzel,serif;color:var(--red-600);font-weight:800;letter-spacing:1px;font-size:20px}
+  .navlinks{display:flex;gap:16px}
+  .navlinks a{font-weight:600;padding:8px;border-radius:6px;opacity:.95}
+  .navlinks a:hover{background:rgba(255,255,255,0.02)}
+
+  /* full-bleed helper */
+  .full-bleed{ width:100%; }
+
+  /* vertical spacing */
+  section{margin-top:48px}
+
+  /* HERO */
+  .hero{
+    padding:84px 0 110px;
+    text-align:center; position:relative; overflow:hidden;
+    background:
+      radial-gradient(ellipse at 10% 10%, rgba(255,70,70,0.03), transparent 6%),
+      radial-gradient(ellipse at 90% 80%, rgba(60,120,255,0.02), transparent 6%),
+      linear-gradient(180deg, rgba(8,10,18,0.65), rgba(7,14,32,0.45)),
+      url('images/bg-stars.jpg') center/cover no-repeat;
+    background-blend-mode: overlay, overlay, normal, normal;
+    border-radius:0;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+  }
+  .hero h1{font-family:Cinzel,serif;color:var(--red-400);font-size:clamp(48px,10vw,110px);margin:0;letter-spacing:6px;text-shadow:0 22px 46px rgba(217,63,54,0.20),0 6px 18px rgba(0,0,0,0.7)}
+  .hero .subtitle{font-family:Cinzel,serif;color:var(--cream);margin-top:12px;font-size:clamp(18px,3vw,32px)}
+  .hero .cta{margin-top:28px;display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{border:none;padding:12px 22px;border-radius:8px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--red-600),var(--red-400));color:#fff;box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+  .btn.ghost{background:linear-gradient(90deg,#ff8f5d,#ff4e4e);}
+
+  .hero .arrow{margin-top:36px;color:rgba(255,120,110,0.9);font-size:22px}
+
+  /* headings */
+  .section-title{font-family:Cinzel,serif;text-align:center;font-size:32px;margin:0;color:var(--muted)}
+  .underline{width:72px;height:6px;margin:12px auto 20px;border-radius:8px;background:linear-gradient(90deg,#57a8ff,#f46a6a)}
+
+  /* PANEL (refined panels for tech & non-tech) */
+  /* add 40px space around the panel (left/right/top/bottom) as requested */
+  .panel{           
+    padding:36px;
+    border-radius:var(--panel-radius);
+  }
+  .panel .inner{ padding: 0 40px;} /* inner padding inside panel (40px both sides) */
+  .panel.blue{
+    background: linear-gradient(180deg, rgba(18,50,104,0.98), rgba(41,88,179,0.96));
+    box-shadow: 0 20px 70px rgba(15,40,80,0.4);
+  }
+  .panel.red{
+    background: linear-gradient(180deg, rgba(125,20,20,0.98), rgba(189,45,37,0.95));
+    box-shadow: 0 20px 70px rgba(80,20,20,0.4);
+  }
+
+  /* refined card grid */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;padding:8px 0}
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+    border-radius:var(--card-radius);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    min-height:360px;
+    transition: transform .25s ease, box-shadow .25s ease;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45), inset 0 -12px 30px rgba(0,0,0,0.06);
+  }
+  .card:hover{ transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+  .card .media{height:170px;background:#000}
+  .card .media img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{font-weight:800;margin:0;color:#fff;font-size:18px}
+  .card p{margin:0;color:rgba(255,255,255,0.95);font-size:13px;line-height:1.6;opacity:0.95}
+  .card .reg{margin-top:auto;padding:12px;border-radius:8px;border:none;background:linear-gradient(90deg,var(--red-600),#ff8b46);font-weight:800;color:#fff;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,0.45)}
+
+  /* Upgrade block */
+  .upgrade{
+    margin:0;padding:78px 0;text-align:center;position:relative;
+    background:
+      radial-gradient(ellipse at center, rgba(211,63,54,0.06), transparent 28%),
+      linear-gradient(180deg,#251219 0%, #07121a 100%);
+    box-shadow:none;border-radius:0;
+  }
+  .upgrade h2{font-family:Cinzel,serif;color:var(--red-400);font-size:56px;margin:0;text-shadow:0 10px 40px rgba(211,58,48,0.12)}
+  .upgrade p{color:var(--cream);margin:14px 0 22px;font-size:18px}
+
+  /* GALLERY */
+  .gallery{margin:0;padding:36px 0;background:transparent}
+  .carousel{position:relative;overflow:visible;padding:14px 0}
+  .slide{display:none}
+  .slide.active{display:block}
+  .slide img{width:100%;height:420px;object-fit:cover;display:block;border-radius:8px}
+  .caption{position:absolute;left:18px;bottom:18px;color:#fff;font-weight:800;text-shadow:0 6px 18px rgba(0,0,0,0.6)}
+  .controls{position:absolute;top:50%;left:12px;right:12px;display:flex;justify-content:space-between;transform:translateY(-50%)}
+  .controls button{background:rgba(0,0,0,0.5);border:none;color:#fff;padding:12px;border-radius:40px;cursor:pointer}
+  .thumbs{display:flex;gap:12px;overflow:auto;margin-top:12px;padding:6px}
+  .thumbs button{border-radius:8px;overflow:hidden;border:2px solid transparent;background:transparent;cursor:pointer;min-width:110px;flex:0 0 auto}
+  .thumbs img{width:110px;height:66px;object-fit:cover;display:block;border-radius:6px}
+  .thumbs button.active{border-color:var(--red-600);box-shadow:0 12px 28px rgba(211,58,48,0.14)}
+
+  /* FOOTER */
+  footer{
+    margin:0;padding:60px 0 36px;
+    background:
+      radial-gradient(ellipse at 10% 20%, rgba(225,75,60,0.04), transparent 12%),
+      linear-gradient(180deg,#160b0c 0%, #0b1116 60%, #04060a 100%);
+    color:var(--muted);
+  }
+  .footer .inner{ display:block; }
+  .footer-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px; align-items:start; text-align:left}
+  .footer h4{margin:0 0 14px;font-family:Cinzel,serif;color:var(--red-600);font-size:20px}
+  .footer p,.footer a{color:var(--muted);font-size:15px;line-height:1.8;margin:6px 0}
+  .logo-small{font-family:Cinzel,serif;color:var(--red-600);font-weight:700;margin-top:18px}
+  .contact-list{list-style:none;padding:0;margin:6px 0}
+  .contact-list li{margin:12px 0;display:flex;gap:12px;align-items:center;color:var(--muted)}
+  .contact-list i{color:#ff9b86}
+  .footer .logo-block{margin-top:26px}
+  .divider{height:1px;background:rgba(255,255,255,0.03);margin:24px 0}
+
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:rgba(246,233,199,0.85)}
+  .footer-bottom a{color:inherit;text-decoration:none}
+
+  /* responsive adjustments */
+  @media (max-width:1100px){
+    .cards{gap:18px}
+    .footer-grid{grid-template-columns:1fr; text-align:left}
+    .footer-bottom{flex-direction:column;gap:10px;align-items:flex-start}
+    .panel{margin:28px} /* slightly smaller margins on medium screens */
+    .panel .inner{ padding: 0 28px; }
+  }
+  @media (max-width:900px){
+    .panel .inner{ padding: 0 20px; } /* mobile friendly */
+    .hero{padding:48px 0}
+    .slide img{height:220px}
+    .card .media{height:140px}
+    .panel{margin:20px} /* mobile - keep some space */
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- fixed topbar -->
+  <header class="topbar" role="banner">
+    <div class="logo">Curiosity</div>
+    <nav class="navlinks" role="navigation">
+      <a href="/chakrawyuha2k24-25_brochure.pdf" target="_blank">Brochure</a>
+      <a href="https://www.instagram.com/curiosity_vivekcollege/" target="_blank">Instagram</a>
+    </nav>
+  </header>
+
+  <!-- offset so content doesn't go under fixed topbar -->
+  <div class="site-offset" aria-hidden="true"></div>
+
+  <!-- HERO (full-bleed) -->
+  <section class="hero full-bleed" aria-label="Hero">
+    <div class="inner">
+      <h1>CURIOSITY</h1>
+      <div class="subtitle">TechGensis</div>
+      <div class="cta">
+        <button class="btn" onclick="openLink('/theme-reveal.mp4')">Date Reveal</button>
+        <button class="btn ghost" onclick="openLink('/chakrawyuha2k24-25_brochure.pdf')">Brochure</button>
+      </div>
+      <div class="arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- TECH panel with 40px space around it -->
+  <section class="panel blue full-bleed" aria-labelledby="technical">
+    <div class="inner">
+      <div class="section-title" id="technical">Technical Events</div>
+      <div class="underline" style="background:linear-gradient(90deg,#57a8ff,#2f8bd6)"></div>
+
+      <div class="cards" id="technical-cards">
+        <article class="card">
+          <div class="media"><img src="images/webdesign.jpg" alt="Web Designing"></div>
+          <div class="body">
+            <h3>Web Designing</h3>
+            <p>Create stunning and responsive websites using modern tools and design principles.</p>
+            <button class="reg" onclick="openLink('#')">Register</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src="images/bugdecode.jpg" alt="Bug the Decode"></div>
+          <div class="body">
+            <h3>Bug the Decode</h3>
+            <p>Test your debugging skills and solve complex coding challenges.</p>
+            <button class="reg" onclick="openLink('#')">Register</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src="images/databoard.jpg" alt="Data Board"></div>
+          <div class="body">
+            <h3>Data Board</h3>
+            <p>Analyze, visualize and present data insights using analytics tools and techniques.</p>
+            <button class="reg" onclick="openLink('#')">Register</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src="images/poster.jpg" alt="Poster Making"></div>
+          <div class="body">
+            <h3>Thumbnail / Poster Making</h3>
+            <p>Design eye-catching thumbnails and posters that capture attention.</p>
+            <button class="reg" onclick="openLink('#')">Register</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NON-TECH panel with 40px space around it -->
+  <section class="panel red full-bleed" aria-labelledby="nontech">
+    <div class="inner">
+      <div class="section-title" id="nontech">Non-Technical Events</div>
+      <div class="underline" style="background:linear-gradient(90deg,#ff6b6b,#ff9852)"></div>
+
+      <div class="cards" id="nontech-cards">
+        <article class="card"><div class="media"><img src="images/cricket.jpg" alt="Box Cricket"></div><div class="body"><h3>Box Cricket</h3><p>Experience the thrill of cricket in a compact format with fast-paced action.</p><button class="reg" onclick="openLink('#')">Register</button></div></article>
+
+        <article class="card"><div class="media"><img src="images/codm.jpg" alt="CODM"></div><div class="body"><h3>CODM</h3><p>Call of Duty Mobile tournaments — solo & squad formats.</p><button class="reg" onclick="openLink('#')">Register</button></div></article>
+
+        <article class="card"><div class="media"><img src="images/bgmi.jpg" alt="BGMI"></div><div class="body"><h3>BGMI (Solo/Squad)</h3><p>Competitive battlegrounds matches for individuals and teams.</p><button class="reg" onclick="openLink('#')">Register</button></div></article>
+
+        <article class="card"><div class="media"><img src="images/freefire.jpg" alt="Free Fire"></div><div class="body"><h3>Free Fire</h3><p>Fast-paced battle royale action with individual and squad modes.</p><button class="reg" onclick="openLink('#')">Register</button></div></article>
+
+        <article class="card"><div class="media"><img src="images/valorant.jpg" alt="Valorant"></div><div class="body"><h3>Valorant</h3><p>Tactical shooter competition with team-based gameplay.</p><button class="reg" onclick="openLink('#')">Register</button></div></article>
+
+        <article class="card"><div class="media"><img src="images/carrom.jpg" alt="Carrom"></div><div class="body"><h3>Carrom Duo</h3><p>Classic board game competition testing precision and strategy.</p><button class="reg" onclick="openLink('#')">Register</button></div></article>
+
+        <article class="card"><div class="media"><img src="images/anime.jpg" alt="Anime"></div><div class="body"><h3>Anime Screening</h3><p>Community screening of popular anime films and episodes.</p><button class="reg" onclick="openLink('#')">Register</button></div></article>
+
+        <article class="card"><div class="media"><img src="images/photography.jpg" alt="Photography"></div><div class="body"><h3>Photography</h3><p>Capture moments and present a visual story on the given theme.</p><button class="reg" onclick="openLink('#')">Register</button></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="upgrade full-bleed">
+    <div class="inner">
+      <h2>UPGRADEATHON</h2>
+      <p>"Reimagine. Redesign. Reinvent."</p>
+      <button class="btn" onclick="openLink('#')">Register Now</button>
+    </div>
+  </section>
+
+  <section class="gallery full-bleed">
+    <div class="inner">
+      <div class="section-title">Event Gallery</div>
+      <div class="underline" style="background:linear-gradient(90deg,#ff6b6b,#57a8ff)"></div>
+
+      <div class="carousel" id="carousel">
+        <div class="slide active" data-i="0"><img src="gallery/1.jpg" alt=""><div class="caption"></div></div>
+        <div class="slide" data-i="1"><img src="gallery/2.jpg" alt=""><div class="caption"></div></div>
+        <div class="slide" data-i="2"><img src="gallery/3.jpg" alt=""><div class="caption"></div></div>
+        <div class="slide" data-i="3"><img src="gallery/4.jpg" alt=""><div class="caption"></div></div>
+        <div class="slide" data-i="4"><img src="gallery/5.jpg" alt=""><div class="caption"></div></div>
+        <div class="slide" data-i="5"><img src="gallery/6.HEIC" alt=""><div class="caption"></div></div>
+        <div class="slide" data-i="6"><img src="gallery/7.jpg" alt=""><div class="caption"></div></div>
+        <div class="slide" data-i="7"><img src="gallery/8.jpg" alt=""><div class="caption"></div></div>
+        <!-- <div class="slide" data-i="8"><img src="gallery/4.jpg" alt=""><div class="caption"></div></div> -->
+
+        <div class="controls">
+          <button id="prev" aria-label="Previous">‹</button>
+          <button id="next" aria-label="Next">›</button>
+        </div>
+
+        <div class="thumbs" id="thumbs" aria-hidden="false">
+          <button data-i="0" class="active"><img src="gallery/1.jpg" alt=""></button>
+          <button data-i="1"><img src="gallery/2.jpg" alt=""></button>
+          <button data-i="2"><img src="gallery/3.jpg" alt=""></button>
+          <button data-i="3"><img src="gallery/4.jpg" alt=""></button>
+          <button data-i="3"><img src="gallery/4.jpg" alt=""></button>
+          <button data-i="3"><img src="gallery/4.jpg" alt=""></button>
+          <button data-i="3"><img src="gallery/4.jpg" alt=""></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="inner">
+      <div class="footer-grid">
+        <div>
+          <h4>About Curiosity</h4>
+          <p>Curiosity — TechGensis is a premier two-day technical & non-technical festival that brings together innovation, creativity, and competition. Join us for an unforgettable experience of learning, networking and showcasing your talents.</p>
+          <div class="logo-block">
+            <div class="logo-small">Curiosity</div>
+          </div>
+        </div>
+
+        <div>
+          <h4>Event Details</h4>
+          <ul class="contact-list">
+            <li><i class="fa fa-calendar"></i> 24–25 TBD</li>
+            <li><i class="fa fa-map-marker"></i> Vivek College of Commerce, Mumbai</li>
+            <li><i class="fa fa-envelope"></i> <a href="mailto:contact@curiosity.edu">contact@curiosity.edu</a></li>
+            <li><i class="fa fa-phone"></i> +91 XXXXX XXXXX</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect With Us</h4>
+          <p><i class="fa fa-instagram" style="margin-right:8px;color:#ff9b86"></i><a href="https://www.instagram.com/curiosity_vivekcollege/" target="_blank">@curiosity_vivekcollege</a></p>
+          <p><i class="fa fa-file" style="margin-right:8px;color:#ff9b86"></i><a href="/chakrawyuha2k24-25_brochure.pdf" target="_blank">Download Brochure</a></p>
+          <p><i class="fa fa-book" style="margin-right:8px;color:#ff9b86"></i><a href="#">Event Guidelines</a></p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer-bottom">
+        <div>© 2024 Curiosity — TechGensis. All rights reserved.</div>
+        <div>Website Builder — <a href="#" target="_blank">Your Team</a></div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Carousel logic (thumbnails + autoplay + keyboard)
+  (function(){
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const thumbs = Array.from(document.querySelectorAll('#thumbs button'));
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    let idx = 0;
+
+    function show(i){
+      if(i<0) i = slides.length - 1;
+      if(i>=slides.length) i = 0;
+      slides.forEach((s,j)=> s.classList.toggle('active', j===i));
+      thumbs.forEach((t,j)=> t.classList.toggle('active', j===i));
+      idx = i;
+    }
+
+    prev && prev.addEventListener('click', ()=> show(idx-1));
+    next && next.addEventListener('click', ()=> show(idx+1));
+    thumbs.forEach(b => b.addEventListener('click', ()=> show(Number(b.dataset.i))));
+
+    let timer = setInterval(()=> show(idx+1), 4200);
+    const carouselEl = document.getElementById('carousel');
+    if(carouselEl){
+      carouselEl.addEventListener('mouseenter', ()=> clearInterval(timer));
+      carouselEl.addEventListener('mouseleave', ()=> timer = setInterval(()=> show(idx+1), 4200));
+    }
+    document.addEventListener('keydown', e=> { if(e.key==='ArrowLeft') show(idx-1); if(e.key==='ArrowRight') show(idx+1) });
+  })();
+
+  function openLink(url){
+    if(!url || url==='#' || url==='#!') { alert('Replace placeholder link with real link'); return; }
+    window.open(url, '_blank', 'noopener');
+  }
+</script>
+</body>
+</html>
